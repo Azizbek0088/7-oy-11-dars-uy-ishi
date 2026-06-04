@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>{{ course.name }}</h3>
+<h6> Narxi: {{ course.price }}</h6>
+
+
+<ul>
+    {% for student in students %}
+        <li>
+            <a href="{% url 'student_detail' student.id %}">
+                {{ student.name }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

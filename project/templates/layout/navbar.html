@@ -1,0 +1,19 @@
+{% load static %}
+
+<nav style="display:flex; justify-content:space-between; align-items:center; padding:15px; background:#f2f2f2;">
+
+    <div>
+        <a href="{% url 'home' %}">Asosiy sahifa</a>
+    </div>
+
+    <div>
+        {% if user.is_authenticated %}
+            <span>Salom, {{ user.username }}</span>
+            <a href="{% url 'logout_view' %}" style="margin-left:15px;">Logout</a>
+        {% else %}
+            <a href="{% url 'login_view' %}">Login</a>
+            <a href="{% url 'register_view' %}" style="margin-left:15px;">Register</a>
+        {% endif %}
+    </div>
+
+</nav>

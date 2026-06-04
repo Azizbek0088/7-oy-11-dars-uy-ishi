@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    {% include 'components/_styles.html' %}
+
+    <style>
+        .message {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            background: #e8f5e9;
+            border-radius: 5px;
+        }
+    </style>
+
+    <title>
+        {% block title %}
+            Cinema Project
+        {% endblock %}
+    </title>
+</head>
+<body>
+
+    {% include 'layout/navbar.html' %}
+
+    {% if messages %}
+        <div id="messages">
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+    {% include 'layout/footer.html' %}
+
+    {% include 'components/_scripts.html' %}
+
+    <script>
+        setTimeout(function () {
+            const messages = document.getElementById('messages');
+
+            if (messages) {
+                messages.style.display = 'none';
+            }
+        }, 5000);
+    </script>
+
+</body>
+</html>

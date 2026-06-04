@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Kurslar</h2>
+
+<ul>
+    {% for course in courses %}
+        <li>
+            <a href="{% url 'student_by_course' course.id %}">
+                {{ course.name }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h2>O'quvchilar</h2>
+
+<ul>
+    {% for student in students %}
+        <li>
+            <a href="{% url 'student_detail' student.id %}">
+                {{ student.name }}
+                {{ course.price }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
